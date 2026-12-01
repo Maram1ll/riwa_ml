@@ -3,7 +3,7 @@ import joblib, os, numpy as np
 MODEL_DIR = r'C:\Users\meem0\Desktop\riwa_ml\models'
 _gi_model = joblib.load(os.path.join(MODEL_DIR, 'gi_pred_model.joblib'))
 _days_path = os.path.join(MODEL_DIR, 'days_left_model.joblib')
-_days_model = joblib.load(days_path) if os.path.exists(days_path) else None
+_days_model = joblib.load(_days_path) if os.path.exists(_days_path) else None
 
 def predict(day, temp, moisture, ec, cn_initial):
     X = np.array([[day, temp, moisture, ec, cn_initial]])
